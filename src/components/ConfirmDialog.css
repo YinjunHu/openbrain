@@ -1,0 +1,91 @@
+.confirm-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: confirm-fade-in 0.15s ease;
+}
+
+@keyframes confirm-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes confirm-slide-in {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.confirm-dialog {
+    background: var(--bg-secondary, #1e1e2e);
+    border: 1px solid var(--border-primary, #333);
+    border-radius: 14px;
+    padding: 24px 28px 20px;
+    min-width: 320px;
+    max-width: 420px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    animation: confirm-slide-in 0.2s ease;
+    outline: none;
+}
+
+.confirm-dialog-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary, #e0e0e0);
+    margin-bottom: 8px;
+}
+
+.confirm-dialog-message {
+    font-size: 13px;
+    color: var(--text-secondary, #aaa);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.confirm-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.confirm-dialog-btn {
+    padding: 7px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.confirm-dialog-btn.cancel {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary, #aaa);
+    border-color: var(--border-primary, #333);
+}
+.confirm-dialog-btn.cancel:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary, #e0e0e0);
+}
+
+.confirm-dialog-btn.confirm {
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+    border-color: rgba(99, 102, 241, 0.3);
+}
+.confirm-dialog-btn.confirm:hover {
+    background: rgba(99, 102, 241, 0.25);
+}
+
+.confirm-dialog-btn.confirm.danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.25);
+}
+.confirm-dialog-btn.confirm.danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+}

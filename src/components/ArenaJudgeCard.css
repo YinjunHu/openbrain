@@ -1,0 +1,221 @@
+.arena-judge-card {
+    margin: 4px 0;
+    border-radius: 12px;
+    background: var(--bg-secondary, #1e1e2e);
+    border: 1px solid var(--border-primary, #333);
+    overflow: hidden;
+}
+
+.arena-judge-card.collapsed {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(129, 140, 248, 0.10);
+    transition: background 0.15s;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.arena-judge-card.collapsed:hover {
+    background: rgba(129, 140, 248, 0.20);
+}
+.arena-judge-collapsed-icon { font-size: 13px; }
+.arena-judge-collapsed-text {
+    color: var(--text-secondary, #aaa);
+    font-size: 12px;
+}
+.arena-judge-collapsed-time {
+    font-size: 11px;
+    color: var(--text-tertiary, #666);
+}
+
+.arena-judge-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(99, 102, 241, 0.08);
+    border-bottom: 1px solid var(--border-primary, #333);
+}
+.arena-judge-card-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #818cf8;
+    white-space: nowrap;
+}
+.arena-judge-card-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+}
+.arena-judge-progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #60a5fa;
+}
+.arena-judge-progress-dot.pulse {
+    animation: judge-pulse 1.4s ease-in-out infinite;
+}
+@keyframes judge-pulse {
+    0%, 100% { opacity: 0.4; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+.arena-judge-progress-text {
+    font-size: 12px;
+    color: #60a5fa;
+}
+.arena-judge-progress-text.done {
+    color: #34d399;
+    font-weight: 600;
+}
+.arena-judge-progress-count {
+    font-size: 11px;
+    color: var(--text-tertiary, #666);
+    background: rgba(255,255,255,0.06);
+    padding: 1px 8px;
+    border-radius: 10px;
+}
+.arena-judge-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.arena-judge-sort-select {
+    padding: 2px 6px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-primary, #333);
+    border-radius: 4px;
+    color: var(--text-secondary, #aaa);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* All judges done — glow effect */
+.arena-judge-card.all-done {
+    border-color: rgba(52, 211, 153, 0.4);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.15);
+    animation: judge-done-glow 2s ease-in-out;
+}
+.arena-judge-card-header.all-done {
+    background: rgba(52, 211, 153, 0.08);
+    border-bottom-color: rgba(52, 211, 153, 0.2);
+}
+@keyframes judge-done-glow {
+    0% { box-shadow: 0 0 0 rgba(52, 211, 153, 0); border-color: var(--border-primary, #333); }
+    30% { box-shadow: 0 0 20px rgba(52, 211, 153, 0.3); border-color: rgba(52, 211, 153, 0.6); }
+    100% { box-shadow: 0 0 12px rgba(52, 211, 153, 0.15); border-color: rgba(52, 211, 153, 0.4); }
+}
+
+/* Loading state */
+.arena-judge-card-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    color: var(--text-tertiary, #666);
+    font-size: 13px;
+}
+.loading-dots {
+    display: flex;
+    gap: 6px;
+}
+.loading-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-tertiary, #666);
+    animation: dot-pulse 1.4s ease-in-out infinite both;
+}
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+@keyframes dot-pulse {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+.judge-count-ok { color: #4ade80; }
+.judge-count-fail { color: #f87171; }
+
+.arena-judge-card-table-wrap {
+    padding: 10px 14px;
+    overflow-x: auto;
+}
+.arena-judge-card-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.arena-judge-card-table th,
+.arena-judge-card-table td {
+    padding: 6px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-primary, #333);
+}
+.arena-judge-card-table th {
+    color: var(--text-tertiary, #666);
+    font-weight: 500;
+    font-size: 11px;
+    white-space: nowrap;
+}
+.arena-judge-card-table .arena-rank-cell,
+.arena-judge-card-table .arena-player-cell,
+.arena-judge-card-table .arena-score-cell,
+.arena-judge-card-table .arena-total-cell {
+    white-space: nowrap;
+}
+.arena-judge-card-table .arena-comment-cell {
+    text-align: left;
+    font-size: 11px;
+    color: var(--text-secondary, #aaa);
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.arena-judge-card-table .rank-gold { background: rgba(251, 191, 36, 0.08); }
+.arena-judge-card-table .rank-silver { background: rgba(148, 163, 184, 0.08); }
+.arena-judge-card-table .rank-bronze { background: rgba(180, 83, 9, 0.06); }
+
+.arena-judge-card-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    border-bottom: 1px solid var(--border-primary, #333);
+}
+.arena-judge-card-tab {
+    flex: 1;
+    padding: 6px 12px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary, #aaa);
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.arena-judge-card-tab:hover { background: rgba(255,255,255,0.04); }
+.arena-judge-card-tab.active { border-bottom-color: #818cf8; color: #818cf8; }
+
+.arena-judge-card-detail {
+    padding: 10px 14px;
+}
+.arena-judge-card-detail-name {
+    font-size: 12px;
+    color: var(--text-tertiary, #666);
+    margin-bottom: 6px;
+}
+.arena-judge-card-detail-text {
+    font-size: 13px;
+    color: var(--text-primary, #e0e0e0);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 200px;
+    overflow-y: auto;
+}

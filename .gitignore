@@ -1,0 +1,36 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 用户配置与数据（含 API Key，绝不能提交）
+providers.json
+openbrain.config.json
+data/
+
+# 压缩包
+*.7z
+*.zip
+*.tar.gz
+
+# 日志与调试
+*.log
+docs/debug-log-*.md
+
+# 个人测试/工具脚本（非项目代码）
+test_nvidia.py
+douyin_tags.cjs
+1_启动调试Chrome.bat
+2_运行添加标签脚本.bat
+抖音视频下载指南.md
+
+# 锁文件（让贡献者用自己的包管理器生成）
+package-lock.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 环境变量
+.env
+.env.*

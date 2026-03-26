@@ -1,0 +1,137 @@
+/* ─── Message Row ─── */
+.message-row {
+    display: flex;
+    animation: message-in 0.3s ease-out;
+    margin-bottom: var(--space-md);
+}
+
+/* AI Avatar */
+.message-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    background: var(--accent-gradient);
+    color: white;
+    margin-right: var(--space-md);
+    margin-top: 2px;
+}
+
+.message-row.user {
+    justify-content: flex-end;
+}
+
+.message-row.assistant {
+    justify-content: flex-start;
+}
+
+@keyframes message-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── Message Body ─── */
+.message-body {
+    max-width: 80%;
+    min-width: 0;
+}
+
+/* User: bubble style */
+.message-row.user .message-body {
+    background: linear-gradient(135deg, rgba(74, 140, 255, 0.2), rgba(99, 102, 241, 0.15));
+    border: 1px solid rgba(74, 140, 255, 0.2);
+    border-radius: var(--radius-lg) var(--radius-lg) 4px var(--radius-lg);
+    padding: var(--space-sm) var(--space-md);
+}
+
+/* AI: no bubble, clean left-aligned */
+.message-row.assistant .message-body {
+    padding: var(--space-xs) 0;
+}
+
+/* ─── Text ─── */
+.message-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.message-row.user .message-text {
+    color: var(--text-primary);
+}
+
+.message-text strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ─── Images ─── */
+.message-images {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.message-image {
+    max-width: 280px;
+    max-height: 200px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.message-image:hover {
+    transform: scale(1.02);
+}
+
+/* AI images displayed larger */
+.message-row.assistant .message-images {
+    flex-direction: column;
+}
+
+.message-row.assistant .message-image {
+    max-width: 480px;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+    border-color: rgba(168, 85, 247, 0.3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.message-row.assistant .message-image:hover {
+    transform: scale(1.01);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* User images smaller inside bubble */
+.message-row.user .message-image {
+    max-width: 200px;
+    max-height: 150px;
+}
+
+/* ─── Time ─── */
+.message-time {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: var(--space-xs);
+}
+
+.message-row.user .message-time {
+    text-align: right;
+}

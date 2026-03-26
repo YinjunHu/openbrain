@@ -1,0 +1,502 @@
+/* ============================================================
+   Arena Cards — Tab-based multi-model response viewer
+   ============================================================ */
+
+.arena-cards {
+    margin: 16px 0;
+    background: var(--bg-secondary, #1e1e2e);
+    border-radius: 12px;
+    border: 1px solid var(--border-color, #333);
+    overflow: hidden;
+}
+
+/* Tab bar */
+.arena-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    background: var(--bg-primary, #181825);
+    border-bottom: 1px solid var(--border-color, #333);
+}
+
+.arena-tab {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary, #aaa);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.arena-tab:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary, #eee);
+}
+
+.arena-tab.active {
+    color: var(--accent-blue, #3b82f6);
+    border-bottom-color: var(--accent-blue, #3b82f6);
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.arena-tab-status {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.arena-tab.streaming .arena-tab-status {
+    animation: arena-spin 1s linear infinite;
+    color: var(--accent-purple, #a78bfa);
+}
+
+.arena-tab.waiting .arena-tab-status {
+    animation: arena-pulse 1.5s ease-in-out infinite;
+    color: #fbbf24;
+}
+
+.arena-tab.done .arena-tab-status {
+    color: #4ade80;
+}
+
+.arena-tab.error .arena-tab-status {
+    color: #f87171;
+}
+
+@keyframes arena-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Char count badge in tab (shown during streaming) */
+.arena-tab-chars {
+    font-size: 10px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-purple, #a78bfa);
+    opacity: 0.7;
+}
+
+/* Active card content */
+.arena-card {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 20px;
+    scrollbar-width: thin;
+}
+
+.arena-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.arena-card-model {
+    font-size: 12px;
+    color: var(--text-tertiary, #888);
+    font-weight: 500;
+}
+
+.arena-card-streaming {
+    font-size: 11px;
+    color: var(--accent-purple, #a78bfa);
+    animation: arena-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes arena-pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.arena-card-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-primary, #eee);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.arena-card-error {
+    color: #f87171;
+    padding: 12px;
+    background: rgba(248, 113, 113, 0.08);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.arena-card-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.arena-card-image {
+    max-width: 300px;
+    max-height: 300px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.arena-card-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    padding: 24px;
+}
+
+.arena-card-loading-text {
+    font-size: 12px;
+    color: var(--text-tertiary, #888);
+    animation: arena-pulse 1.5s ease-in-out infinite;
+}
+
+/* Winner button */
+.arena-winner-btn {
+    display: block;
+    margin: 16px auto 0;
+    padding: 10px 28px;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.arena-winner-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.5);
+    background: linear-gradient(135deg, #fbbf24, #fb923c);
+}
+
+.arena-winner-btn:active {
+    transform: translateY(0);
+}
+
+/* Medal in tab */
+.arena-tab-medal {
+    font-size: 14px;
+}
+
+/* Rank styles for tabs and cards */
+.arena-tab.rank-gold { border-bottom-color: #fbbf24 !important; }
+.arena-tab.rank-silver { border-bottom-color: #94a3b8 !important; }
+.arena-tab.rank-bronze { border-bottom-color: #d97706 !important; }
+
+.arena-card.rank-gold { border-left: 3px solid #fbbf24; }
+.arena-card.rank-silver { border-left: 3px solid #94a3b8; }
+.arena-card.rank-bronze { border-left: 3px solid #d97706; }
+
+/* ========== Judge Panel ========== */
+.arena-judge-panel {
+    border-top: 1px solid var(--border-color, #333);
+    padding: 16px 20px;
+    background: rgba(139, 92, 246, 0.04);
+}
+
+.arena-judge-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary, #eee);
+    margin-bottom: 12px;
+}
+
+.arena-judge-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-tertiary, #888);
+    font-size: 13px;
+    padding: 12px 0;
+}
+
+.arena-sort-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.arena-sort-label {
+    color: var(--text-tertiary, #888);
+}
+
+.arena-sort-select {
+    background: var(--bg-tertiary, #2a2a3e);
+    color: var(--text-primary, #eee);
+    border: 1px solid var(--border-color, #333);
+    border-radius: var(--radius-sm, 4px);
+    padding: 3px 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Score table */
+.arena-judge-table-wrap {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.arena-judge-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.arena-judge-table th,
+.arena-judge-table td {
+    padding: 8px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color, #333);
+}
+
+.arena-judge-table th {
+    font-size: 11px;
+    color: var(--text-tertiary, #888);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.arena-judge-table tr.rank-gold {
+    background: rgba(251, 191, 36, 0.08);
+}
+
+.arena-judge-table tr.rank-silver {
+    background: rgba(148, 163, 184, 0.06);
+}
+
+.arena-judge-table tr.rank-bronze {
+    background: rgba(217, 119, 6, 0.06);
+}
+
+.arena-rank-cell {
+    font-size: 16px;
+    width: 40px;
+}
+
+.arena-player-cell {
+    text-align: left !important;
+    white-space: nowrap;
+    color: var(--text-primary, #eee);
+}
+
+.arena-score-cell {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-blue, #3b82f6);
+}
+
+.arena-total-cell {
+    font-weight: 700;
+    font-size: 14px;
+    color: #fbbf24;
+}
+
+.arena-comment-cell {
+    text-align: left !important;
+    font-size: 12px;
+    color: var(--text-secondary, #aaa);
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arena-judge-raw {
+    font-size: 13px;
+    color: var(--text-secondary, #aaa);
+    white-space: pre-wrap;
+    line-height: 1.6;
+    padding: 8px 0;
+}
+
+/* Multi-judge tabs */
+.arena-judge-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color, #333);
+    padding-bottom: 6px;
+}
+
+.arena-judge-tab-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-tertiary, #888);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm, 4px);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.arena-judge-tab-btn.active {
+    background: rgba(139, 92, 246, 0.1);
+    color: #a78bfa;
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.arena-judge-tab-btn:hover:not(.active) {
+    color: var(--text-primary, #eee);
+}
+
+/* Re-judge button */
+.arena-rejudge-btn {
+    background: rgba(139, 92, 246, 0.1);
+    color: #a78bfa;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: var(--radius-sm, 4px);
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.arena-rejudge-btn:hover {
+    background: rgba(139, 92, 246, 0.2);
+}
+
+.arena-judge-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.arena-judge-name {
+    font-size: 12px;
+    color: var(--text-tertiary, #888);
+    margin-bottom: 6px;
+}
+
+/* Selected state in judge menu */
+.arena-preset-item.selected {
+    background: rgba(139, 92, 246, 0.08);
+    color: #a78bfa;
+}
+
+.arena-criteria-active-tag {
+    background: rgba(34, 197, 94, 0.1) !important;
+    color: #4ade80 !important;
+    border-color: rgba(34, 197, 94, 0.3) !important;
+    font-size: 11px;
+}
+
+/* ========== Tab Score Badge ========== */
+.arena-tab-score {
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+    padding: 1px 6px;
+    border-radius: 8px;
+    min-width: 28px;
+    text-align: center;
+}
+
+/* ========== Judge Status Overview Card ========== */
+.arena-judge-status-card {
+    background: var(--bg-primary, #181825);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+
+.arena-judge-status-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.arena-judge-progress {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary, #eee);
+}
+
+.arena-judge-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.arena-judge-status-badge.judging {
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+}
+
+.arena-judge-status-badge.done {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+}
+
+.status-dot.pulse {
+    animation: status-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.arena-judge-status-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.judge-status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.judge-status-chip.completed {
+    background: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+}
+
+.judge-status-chip.pending {
+    background: rgba(139, 92, 246, 0.1);
+    color: #a78bfa;
+    animation: arena-pulse 1.5s ease-in-out infinite;
+}
+
+.judge-status-chip.failed {
+    background: rgba(248, 113, 113, 0.1);
+    color: #f87171;
+}
